@@ -55,11 +55,14 @@ public static class Pens
     }
 
     /// <summary>
-    /// Whether the animal stands idle with nothing of its own to do: up, not on a food run, not fetching food.
+    /// Whether the animal stands idle with nothing of its own to do: up, not on a food run, not fetching food, and not standing still for a medic
+    /// (its AI's goal 62 Standing still, the request first aid files on its patient: it stands on an idle task, and a walk would carry the patient
+    /// away from the treatment).
     /// </summary>
     static bool Idle(World world, Hitched h)
     {
         if (Hitches.Down(h.Cold) || h.Cold.FetchingFood) return false;
+        if (h.Cold.Ai?.Goal?.Task.Type == TaskType.StandStill) return false;
         if (h.Cold.Running is { } run && FoodRows.Contains(run.Row) && run.Runs((CharacterTask)world.Characters.Next[h.Slot].Task)) return false;
 
         return (CharacterTask)world.Characters.Next[h.Slot].Task == CharacterTask.Idle;
