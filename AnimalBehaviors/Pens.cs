@@ -62,11 +62,16 @@ public static class Pens
     static bool Idle(World world, Hitched h)
     {
         if (Hitches.Down(h.Cold) || h.Cold.FetchingFood) return false;
-        if (h.Cold.Ai?.Goal?.Task.Type == TaskType.StandStill) return false;
+        if (StandsForMedic(h.Cold)) return false;
         if (h.Cold.Running is { } run && FoodRows.Contains(run.Row) && run.Runs((CharacterTask)world.Characters.Next[h.Slot].Task)) return false;
 
         return (CharacterTask)world.Characters.Next[h.Slot].Task == CharacterTask.Idle;
     }
+
+    /// <summary>
+    /// Whether the animal's AI acts out 62 Standing still, the request a medic files on its patient (it stands on an idle task).
+    /// </summary>
+    internal static bool StandsForMedic(CharacterCold cold) => cold.Ai?.Goal?.Task.Type == TaskType.StandStill;
 
     /// <summary>
     /// Walks the animal to a walkable spot within <paramref name="radius"/> of the post (the post itself when none is found).
