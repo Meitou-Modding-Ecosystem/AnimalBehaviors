@@ -2,7 +2,7 @@
   "id": "animal.behaviors",
   "version": "0.2.2",
   "apiVersion": 3,
-  "gameVersion": ">=0.27.0",
+  "gameVersion": ">=0.27.1",
   "assemblies": [
     "AnimalBehaviors.dll"
   ],
