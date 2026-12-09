@@ -1,9 +1,11 @@
 using System.Reflection;
 using Meitou.Data.Gameplay.Ai;
 using Meitou.Simulation;
+using Meitou.Simulation.Ai;
 using Meitou.Simulation.Bodies;
 using Meitou.Simulation.Construction;
 using Meitou.Simulation.Factions;
+using Meitou.Simulation.Player;
 using Meitou.Simulation.Production;
 
 namespace AnimalBehaviors;
@@ -67,6 +69,19 @@ public static class Hitches
     /// The post a character is hitched to, or null.
     /// </summary>
     public static string? PostOf(CharacterCold cold) => cold.Jobs.Find(j => j.Type == Type)?.Site;
+
+    /// <summary>
+    /// Whether a hitched animal keeps to its post now (AnimalBehaviors #62): its jobs switch is on (the Hitched job is work round the base, so it
+    /// does not hold with the switch off, as the engine's own jobs, <c>PermaJobs.IgnoresSwitch</c>) and it stands on no other job of its list (a
+    /// Bodyguard or Staying close, which run with the switch off, or a dependent's job). Otherwise the pen leaves it alone (<see cref="Pens.Tend"/>).
+    /// </summary>
+    public static bool Working(CharacterCold cold)
+    {
+        if ((cold.Orders & CharacterOrders.Jobs) == 0) return false;
+        if (cold.Running is not { Source: TaskSource.Job } run || (uint)run.Job >= (uint)cold.Jobs.Count) return true;
+
+        return cold.Jobs[run.Job].Type == Type;
+    }
 
     /// <summary>
     /// Hitches a character to a post: a job already held moves to the new post in its place in the list, else it is added last.
