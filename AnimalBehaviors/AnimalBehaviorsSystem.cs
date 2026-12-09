@@ -68,7 +68,7 @@ public sealed class AnimalBehaviorsSystem : ITickSystem, IStateHashed, IModSaveD
         var settings = _settings.Copy();
         var hitched = _foreign.Check(world, _posts.Enforce(world, Hitches.All(world)));
         foreach (var h in hitched)
-            if ((h.Slot + world.Tick) % PenEveryTicks == 0) Pens.Keep(world, h, settings, _purpose);
+            if ((h.Slot + world.Tick) % PenEveryTicks == 0) Pens.Tend(world, h, settings, _purpose);
 
         if (world.Tick % PenEveryTicks == 0) _view = Describe(hitched);
     }

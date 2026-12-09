@@ -16,7 +16,9 @@ It adds no buildings or records: Husbandry's Hitching Post (and any other mod's 
 - **Pen**: a hitched animal standing idle more than **Pen radius** (setting, default 100 game units, about 10 m) from its post walks back to
   within half the radius; one inside strolls to another spot now and then (setting **Grazing**). Anything else it is doing comes first, so it
   leaves the pen only for a food run to a feeder or food on the ground, a fight, a job of its jobs list (Follow or Bodyguard: remove it to keep
-  the animal home), or a player's order. One standing still for a medic (its goal 62 Standing still) is not walked, so it can be treated.
+  the animal home), or a player's order. The Hitched job is work round the base: with the animal's **Jobs** switch off, or while it stands on
+  another job of its list, the pen leaves it alone entirely and a walk back it started ends at once (`Hitches.Working`, `Pens.Tend`), so it
+  follows or bodyguards instead. One standing still for a medic (its goal 62 Standing still) is not walked, so it can be treated.
   Checked once a game second per animal.
 - **Room**: a post's record may cap its animals (int field `animal behaviors hitch capacity`; Husbandry's Hitching Post holds 6). Each check
   a post over its cap keeps the animals it held at the last check, then the lowest slots, and lets the rest go with "This post is full (6
