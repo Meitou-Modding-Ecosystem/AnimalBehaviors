@@ -1,3 +1,4 @@
+using GutenStructure.WhatsNew;
 using Meitou.Data.Fcs;
 using Meitou.Data.Gameplay.Bodies;
 using Meitou.Modding;
@@ -50,7 +51,7 @@ public sealed class AnimalBehaviorsMod : IMod, IAnimalBehaviorsApi, IModDependen
 
     public void Initialize(ModContext c)
     {
-        c.AddSettings(Settings);
+        WhatsNewWindow.Add(c, c.AddSettings(Settings));
         c.Harmony.PatchAll(typeof(AnimalBehaviorsMod).Assembly);
         AddHitching(c);
         c.AddSystem("animal-behaviors", ctx => _latest = Build(c, ctx), SystemAnchor.End);
