@@ -32,7 +32,8 @@ MeitouModTemplate and copy it to the others. Procedures (local build broken, new
 Policy: [GutenStructure docs/versioning.md](https://github.com/TheIvoryDisaster/GutenStructure/blob/beta/docs/versioning.md). The parts that
 bite:
 
-- A mod's version lives only in its `meitou.json`; the assembly reads it. Bump it in any PR that changes what players get.
+- A mod's version lives only in its `meitou.json`; the assembly reads it. Bump it in any PR that changes what players get, and add a line
+  for players at the top of `<Mod>/changes.json` (the What's new window, GutenStructure docs/whats-new.md).
 - Meitou refuses a DLL that references a newer engine assembly than the running game. Releases stamp the engine `X.Y.Z.0`; the submodule
   builds `1.0.0.0`. So `Directory.Build.rsp` (`-p:AssemblyVersion=<floor>.0`) stamps the references as the oldest supported release.
 - `gameVersion` = `">=<floor> <cap>"`. Floor = the rsp version = the release of the pinned engine tag (a nightly counts as the release
@@ -51,6 +52,7 @@ bite:
 | `framework-update.yml` | moves `meitou.lock.json` (and `engine`, rsp and floors) to new framework releases, PR into `beta` | a red PR is a regression report: fix it in that PR |
 | `beta.yml` (a framework: `<slug>-beta.yml`) | on each merge into `beta`, publishes prerelease `<slug>-<version>-beta.<commit>` and rolling `<slug>-beta`, so every engine move has a mod build to play | nothing; point testers at the newest beta |
 | `release.yml` | on each merge into `release`, tags it `<slug>-v<version>` from `meitou.json` and publishes `<Mod>-<version>.zip` via GutenStructure (skips an existing tag) | bump the version to release; `tools\Tag-Release.ps1` only as a fallback when asked |
+| `promotion-description.yml` | on each PR into `main` or `release`, rewrites its description from its commit messages (GutenStructure docs/promotion-description.md) | write notes below the end marker; never a required check |
 
 The template has every workflow; a repo may not have them all yet (`.github/workflows/`).
 

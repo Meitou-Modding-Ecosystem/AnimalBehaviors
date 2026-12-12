@@ -1,4 +1,5 @@
 using System.Numerics;
+using System.Runtime.CompilerServices;
 using Meitou.Data.Gameplay.Ai;
 using Meitou.Simulation;
 using Meitou.Simulation.Ai;
@@ -37,6 +38,33 @@ public static class Pens
     /// The rows of the food the animal may leave the pen for: 243 food from storage (a feeder), its take 244, and 259 food on the ground.
     /// </summary>
     static readonly HashSet<TaskType> FoodRows = [TaskType.AquireFoodAtHomebase, TaskType.GrabOneFood, TaskType.EatFoodOnGround];
+
+    /// <summary>
+    /// The last walk the pen gave each animal (<see cref="Walk"/>), so a release ends that walk and nothing else; not saved.
+    /// </summary>
+    static readonly ConditionalWeakTable<CharacterCold, RunningTask> PenWalks = new();
+
+    /// <summary>
+    /// One hitched animal's pen check: kept in its pen (<see cref="Keep"/>) while it works the Hitched job (<see cref="Hitches.Working"/>), else
+    /// released (<see cref="Release"/>). Serial step.
+    /// </summary>
+    public static void Tend(World world, Hitched h, AnimalSettings settings, RngPurpose purpose)
+    {
+        if (Hitches.Working(h.Cold)) Keep(world, h, settings, purpose);
+        else Release(world, h);
+    }
+
+    /// <summary>
+    /// Lets an animal off its pen: a walk the pen sent it on (<see cref="Walk"/>) that it is still walking ends, so it is decided again at once and
+    /// follows, bodyguards or does the rest of its list. Serial step.
+    /// </summary>
+    public static void Release(World world, Hitched h)
+    {
+        if (!PenWalks.TryGetValue(h.Cold, out var walk) || !ReferenceEquals(h.Cold.Running, walk)) return;
+
+        PenWalks.Remove(h.Cold);
+        if ((CharacterTask)world.Characters.Next[h.Slot].Task == CharacterTask.GoTo) TaskStart.End(world, h.Slot, TaskEnd.Stopped);
+    }
 
     /// <summary>
     /// Keeps one hitched animal in its pen. Serial step.
@@ -91,5 +119,6 @@ public static class Pens
         }
 
         TaskStart.Walk(world, slot, goal, SpeedMode.Walk, TaskType.MoveOnFreeWill, TaskSource.Npc);
+        if (world.Characters.Cold(slot) is { Running: { } walk } cold) PenWalks.AddOrUpdate(cold, walk);
     }
 }
