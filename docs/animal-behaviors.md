@@ -71,3 +71,9 @@ The full list for the loaded mods is debug row **Animal Behaviors: supported ani
 
 Sidecar `animal-behaviors`, version 1: the hitches (portrait serial, post site id), then the set sexes (serial, female). Husbandry 0.7 and
 earlier kept the hitches and sexes in its own sidecar; Husbandry hands them over when it loads such a save.
+
+## What's new
+
+Once a world runs, when the mod is newer than the version the player last saw, the shared What's new window (GutenStructure
+docs/whats-new.md) lists each release since from `AnimalBehaviors/changes.json` (newest first). Its X, Esc or a click outside it closes it and keeps
+the version in the hidden setting `SeenVersion`. Each player-facing version bump adds an entry at the top.
