@@ -4,6 +4,13 @@ You create the mod's Workshop item once, by hand, from a release ZIP. After that
 runs on your Windows PC and uploads each new GitHub release to that item on a schedule. All steps run in **Windows PowerShell** on your PC,
 signed in to the Steam account that will own the item.
 
+## This mod's page
+
+- Title: `[Meitou] Animal Behaviors`.
+- Description: [workshop/description.txt](workshop/description.txt), Steam BBCode, ASCII, no double quotes or backslashes (`WorkshopPageTests`).
+  steamcmd sets it only when the item is created; after that, change it on the item's page and here together.
+- Preview: [workshop/preview.png](workshop/preview.png), 640 x 640.
+
 The commands use these values. Set them once per PowerShell window:
 
 ```powershell
