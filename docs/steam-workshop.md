@@ -6,6 +6,7 @@ signed in to the Steam account that will own the item.
 
 ## This mod's page
 
+- Item: [3855309841](https://steamcommunity.com/sharedfiles/filedetails/?id=3855309841), public, owned by kite651 and watched by Workshop Watcher.
 - Title: `[Meitou] Animal Behaviors`.
 - Description: [workshop/description.txt](workshop/description.txt), Steam BBCode, ASCII, no double quotes or backslashes (`WorkshopPageTests`).
   steamcmd sets it only when the item is created; after that, change it on the item's page and here together.
