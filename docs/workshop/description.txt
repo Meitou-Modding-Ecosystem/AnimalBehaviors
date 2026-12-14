@@ -1,0 +1,24 @@
+[h1]Animal Behaviors[/h1]
+A framework for animal mods in MeitouClient. On its own it adds no buildings and changes little you can see. Other mods build on it, so their animals follow one set of rules instead of each mod inventing its own.
+
+[h2]What it gives the mods that use it[/h2]
+[list]
+[*][b]Supported animals:[/b] one shared list of which animals can breed, learn skills, be tamed, or be stored and summoned. Any mod can add its own animals or change what an animal supports.
+[*][b]Animal sexes:[/b] every animal is male or female, kept with the save and shown on its Age line in the character panel and in the animal trader's window.
+[*][b]Hitching:[/b] one Hitched job that every mod's hitching posts share. A hitched animal stays in a pen round its post and grazes, walks back when it wanders off, and leaves only to eat, fight, follow or obey your orders. A post can hold a set number of animals, and mods can set terms for hitching to another faction's post.
+[/list]
+
+[h2]Settings[/h2]
+Pen radius and Grazing, under the mod's row on the Settings screen.
+
+[h2]Mods that use it[/h2]
+Husbandry: breeding, training, taming and capsules for your animals, and its Hitching Post.
+
+[h2]Requirements[/h2]
+Requires MeitouClient. No other mods. Load it above every mod that depends on it.
+
+[h2]For modders[/h2]
+Add animals, your own hitching post or terms for other factions' posts from your mod: [url=https://github.com/Meitou-Modding-Ecosystem/AnimalBehaviors/blob/release/docs/depending-on-animal-behaviors.md]Depending on Animal Behaviors[/url].
+
+[b]Source and issues:[/b] https://github.com/Meitou-Modding-Ecosystem/AnimalBehaviors
+GPL-3.0-or-later.
