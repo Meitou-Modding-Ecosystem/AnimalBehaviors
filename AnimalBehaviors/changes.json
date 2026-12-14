@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.2.5",
+    "lines": [
+      "Works with Meitou 0.23.0 and newer again."
+    ]
+  },
+  {
     "version": "0.2.4",
     "lines": [
       "A hitched animal is left alone while its jobs switch is off.",
