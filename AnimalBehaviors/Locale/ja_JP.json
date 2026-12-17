@@ -1,5 +1,15 @@
 {
   "Hitched": "つなぎ中",
   "Hitch here": "ここにつなぐ",
-  "This post is full ({1} animals)": "この杭は満員です（{1}頭）"
+  "This post is full ({1} animals)": "この杭は満員です（{1}頭）",
+  "Pen radius": "囲いの半径",
+  "How far hitched animals may roam from their post, in game units (100 = four large farms).": "つながれた動物が杭から離れられる距離（ゲーム単位。100で大きな畑4つ分）。",
+  "Grazing": "放牧",
+  "Idle hitched animals wander about inside their pen.": "暇なつながれた動物は囲いの中をうろつく。",
+  "female": "メス",
+  "male": "オス",
+  "Sex:": "性別：",
+  "Female": "メス",
+  "Male": "オス",
+  "Gender:": "性別："
 }

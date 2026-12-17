@@ -1,3 +1,4 @@
+using GutenStructure.Localisation;
 using GutenStructure.WhatsNew;
 using Meitou.Data.Fcs;
 using Meitou.Data.Gameplay.Bodies;
@@ -51,6 +52,7 @@ public sealed class AnimalBehaviorsMod : IMod, IAnimalBehaviorsApi, IModDependen
 
     public void Initialize(ModContext c)
     {
+        ModText.Register(c);
         WhatsNewWindow.Add(c, c.AddSettings(Settings));
         c.Harmony.PatchAll(typeof(AnimalBehaviorsMod).Assembly);
         AddHitching(c);
@@ -68,7 +70,7 @@ public sealed class AnimalBehaviorsMod : IMod, IAnimalBehaviorsApi, IModDependen
         var buildings = c.Records((int)FcsRecordType.Building).ToList();
         var posts = Sites.Marked(buildings, Sites.Hitch);
         _capacities = Sites.Capacities(buildings);
-        c.AddJobType(Hitches.Type, AnimalText.Get(Hitches.Name));
+        c.AddJobType(Hitches.Type, ModText.Get(Hitches.Name));
         if (posts.Count > 0) c.AddJobOffer(Hitches.Offer(posts));
         c.Log($"animal-behaviors: hitching posts: {(posts.Count == 0 ? "none" : string.Join(", ", posts))}");
         if (!Hitches.OffersForeign) c.Log("animal-behaviors: this engine offers jobs on the player's buildings only, so other factions' posts are off");

@@ -1,3 +1,4 @@
+using GutenStructure.Localisation;
 using System.Reflection;
 using Meitou.Data.Gameplay.Ai;
 using Meitou.Simulation;
@@ -52,7 +53,7 @@ public static class Hitches
     /// </summary>
     public static ModJobOffer Offer(IReadOnlyList<string> posts)
     {
-        var offer = new ModJobOffer(Type, posts, AnimalText.Get("Hitch here"), ModJobTakers.Animals);
+        var offer = new ModJobOffer(Type, posts, ModText.Get("Hitch here"), ModJobTakers.Animals);
 
         // Set by name: Owners is a MeitouClient fork option no release has yet, and a direct reference would refuse the mod on releases. Without it
         // the engine offers the job on the player's posts only.

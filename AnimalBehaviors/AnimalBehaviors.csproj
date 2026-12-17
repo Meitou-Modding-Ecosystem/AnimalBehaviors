@@ -19,7 +19,6 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="AnimalBehaviors.Tests" />
-    <EmbeddedResource Include="Locale/*.json" LogicalName="AnimalBehaviors.Locale.%(Filename).json" WithCulture="false" />
     <None Include="meitou.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 

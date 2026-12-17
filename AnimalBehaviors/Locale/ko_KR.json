@@ -1,5 +1,15 @@
 {
   "Hitched": "매여 있음",
   "Hitch here": "여기에 매어 두기",
-  "This post is full ({1} animals)": "이 말뚝은 가득 찼습니다 ({1}마리)"
+  "This post is full ({1} animals)": "이 말뚝은 가득 찼습니다 ({1}마리)",
+  "Pen radius": "우리 반경",
+  "How far hitched animals may roam from their post, in game units (100 = four large farms).": "묶인 동물이 말뚝에서 벗어날 수 있는 거리(게임 단위, 100 = 큰 농장 네 개).",
+  "Grazing": "풀 뜯기",
+  "Idle hitched animals wander about inside their pen.": "할 일 없는 묶인 동물은 우리 안을 돌아다닌다.",
+  "female": "암컷",
+  "male": "수컷",
+  "Sex:": "성별:",
+  "Female": "암컷",
+  "Male": "수컷",
+  "Gender:": "성별:"
 }
