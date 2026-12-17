@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.2.6",
+    "lines": [
+      "Animal Behaviors now speaks every language Kenshi offers: its settings and the animal's sex in the stats panel and trade window are translated too."
+    ]
+  },
+  {
     "version": "0.2.5",
     "lines": [
       "Works with Meitou 0.23.0 and newer again."

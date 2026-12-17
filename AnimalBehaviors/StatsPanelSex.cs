@@ -1,3 +1,4 @@
+using GutenStructure.Localisation;
 using System.Reflection;
 using HarmonyLib;
 using Meitou.Localisation;
@@ -59,11 +60,11 @@ static class StatsPanelSex
         }
 
         var age = __result[line];
-        string sex = Loc.Tr(female ? "female" : "male");
+        string sex = ModText.Get(female ? "female" : "male");
         __result[line] = age with
         {
             Text = age.Text is { } word ? $"{word} ({sex})" : sex,
-            Tip = [.. age.Tip, (Loc.Tr("Sex:"), Loc.Tr(female ? "Female" : "Male"))],
+            Tip = [.. age.Tip, (ModText.Get("Sex:"), ModText.Get(female ? "Female" : "Male"))],
         };
     }
 }

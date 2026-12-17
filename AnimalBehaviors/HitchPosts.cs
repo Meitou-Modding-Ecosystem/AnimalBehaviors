@@ -1,3 +1,4 @@
+using GutenStructure.Localisation;
 using System.Numerics;
 using Meitou.Simulation;
 using Meitou.Simulation.Bodies;
@@ -100,6 +101,6 @@ public sealed class HitchPosts(IReadOnlyDictionary<string, int> capacities)
     static void Say(World world, int slot, int capacity)
     {
         var at = world.Characters.Next[slot].Position + new Vector3(0, 20, 0);
-        world.Floaters?.Enqueue(Floater.Label(at, AnimalText.Format(Full, capacity)));
+        world.Floaters?.Enqueue(Floater.Label(at, ModText.Format(Full, capacity)));
     }
 }
