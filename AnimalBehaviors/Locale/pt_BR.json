@@ -1,5 +1,15 @@
 {
   "Hitched": "Amarrado",
   "Hitch here": "Amarrar aqui",
-  "This post is full ({1} animals)": "Este poste está cheio ({1} animais)"
+  "This post is full ({1} animals)": "Este poste está cheio ({1} animais)",
+  "Pen radius": "Raio do cercado",
+  "How far hitched animals may roam from their post, in game units (100 = four large farms).": "Até onde os animais amarrados podem se afastar do poste, em unidades do jogo (100 = quatro fazendas grandes).",
+  "Grazing": "Pastando",
+  "Idle hitched animals wander about inside their pen.": "Animais amarrados ociosos passeiam dentro do cercado.",
+  "female": "fêmea",
+  "male": "macho",
+  "Sex:": "Sexo:",
+  "Female": "Fêmea",
+  "Male": "Macho",
+  "Gender:": "Sexo:"
 }

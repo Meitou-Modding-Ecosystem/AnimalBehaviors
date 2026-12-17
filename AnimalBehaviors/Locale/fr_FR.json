@@ -1,5 +1,15 @@
 {
   "Hitched": "À l’attache",
   "Hitch here": "Attacher ici",
-  "This post is full ({1} animals)": "Ce poteau est plein ({1} animaux)"
+  "This post is full ({1} animals)": "Ce poteau est plein ({1} animaux)",
+  "Pen radius": "Rayon de l’enclos",
+  "How far hitched animals may roam from their post, in game units (100 = four large farms).": "Jusqu’où les animaux attachés peuvent s’éloigner de leur poteau, en unités du jeu (100 = quatre grandes cultures).",
+  "Grazing": "Pâturage",
+  "Idle hitched animals wander about inside their pen.": "Les animaux attachés désœuvrés se promènent dans leur enclos.",
+  "female": "femelle",
+  "male": "mâle",
+  "Sex:": "Sexe :",
+  "Female": "Femelle",
+  "Male": "Mâle",
+  "Gender:": "Sexe :"
 }
