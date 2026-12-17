@@ -1,3 +1,4 @@
+using GutenStructure.Localisation;
 using System.Reflection;
 using HarmonyLib;
 using Meitou.Localisation;
@@ -56,14 +57,14 @@ static class TradeWindowGender
         if (Traverse.Create(window).Property("Kind").GetValue<CharacterTradeKind>() != CharacterTradeKind.AnimalBuying) return;
 
         var rows = Traverse.Create(window).Property("Rows").GetValue<IReadOnlyList<CharacterTradeRow>>();
-        string label = Loc.Tr("Gender:");
+        string label = ModText.Get("Gender:");
         foreach (var row in rows)
         {
             if (row.Panel1 is not ValueTuple<string, string>[] panel || !world.Characters.TryResolveNext(row.Character, out int slot)) continue;
             if (world.Characters.Cold(slot) is not { } cold) continue;
 
             int line = Array.FindIndex(panel, p => p.Item1 == label);
-            if (line >= 0) panel[line] = (label, Loc.Tr(sexes.Female(cold) ? "Female" : "Male"));
+            if (line >= 0) panel[line] = (label, ModText.Get(sexes.Female(cold) ? "Female" : "Male"));
         }
     }
 }

@@ -77,3 +77,10 @@ earlier kept the hitches and sexes in its own sidecar; Husbandry hands them over
 Once a world runs, when the mod is newer than the version the player last saw, the shared What's new window (GutenStructure
 docs/whats-new.md) lists each release since from `AnimalBehaviors/changes.json` (newest first). Its X, Esc or a click outside it closes it and keeps
 the version in the hidden setting `SeenVersion`. Each player-facing version bump adds an entry at the top.
+
+## Languages
+
+The mod's text is in every language Kenshi ships (GutenStructure docs/translations.md): `AnimalBehaviors/Locale/<code>.json` holds one catalogue per
+language, embedded in the assembly. `ModText.Register` gives it to the engine for the settings and other engine-drawn texts; other texts go
+through `ModText.Get`/`Format` where the mod makes them. A new or changed text needs its line in all nine catalogues (the shared tests check).
+

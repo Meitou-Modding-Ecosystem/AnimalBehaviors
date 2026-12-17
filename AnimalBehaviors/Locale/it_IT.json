@@ -1,5 +1,15 @@
 {
   "Hitched": "Legato",
   "Hitch here": "Lega qui",
-  "This post is full ({1} animals)": "Questo palo è pieno ({1} animali)"
+  "This post is full ({1} animals)": "Questo palo è pieno ({1} animali)",
+  "Pen radius": "Raggio del recinto",
+  "How far hitched animals may roam from their post, in game units (100 = four large farms).": "Quanto possono allontanarsi dal palo gli animali legati, in unità di gioco (100 = quattro campi grandi).",
+  "Grazing": "Pascolo",
+  "Idle hitched animals wander about inside their pen.": "Gli animali legati senza nulla da fare vagano nel loro recinto.",
+  "female": "femmina",
+  "male": "maschio",
+  "Sex:": "Sesso:",
+  "Female": "Femmina",
+  "Male": "Maschio",
+  "Gender:": "Sesso:"
 }

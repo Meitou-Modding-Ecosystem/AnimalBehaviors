@@ -1,5 +1,15 @@
 {
   "Hitched": "Atado",
   "Hitch here": "Atar aquí",
-  "This post is full ({1} animals)": "Este poste está lleno ({1} animales)"
+  "This post is full ({1} animals)": "Este poste está lleno ({1} animales)",
+  "Pen radius": "Radio del corral",
+  "How far hitched animals may roam from their post, in game units (100 = four large farms).": "Hasta dónde pueden alejarse de su poste los animales atados, en unidades del juego (100 = cuatro granjas grandes).",
+  "Grazing": "Pastoreo",
+  "Idle hitched animals wander about inside their pen.": "Los animales atados sin tarea deambulan por su corral.",
+  "female": "hembra",
+  "male": "macho",
+  "Sex:": "Sexo:",
+  "Female": "Hembra",
+  "Male": "Macho",
+  "Gender:": "Sexo:"
 }

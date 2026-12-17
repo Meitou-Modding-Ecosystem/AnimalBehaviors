@@ -1,5 +1,15 @@
 {
   "Hitched": "Angebunden",
   "Hitch here": "Hier anbinden",
-  "This post is full ({1} animals)": "Dieser Pfosten ist voll ({1} Tiere)"
+  "This post is full ({1} animals)": "Dieser Pfosten ist voll ({1} Tiere)",
+  "Pen radius": "Pferchradius",
+  "How far hitched animals may roam from their post, in game units (100 = four large farms).": "Wie weit sich angebundene Tiere von ihrem Pfosten entfernen dürfen, in Spieleinheiten (100 = vier große Felder).",
+  "Grazing": "Grasen",
+  "Idle hitched animals wander about inside their pen.": "Untätige angebundene Tiere wandern in ihrem Pferch umher.",
+  "female": "weiblich",
+  "male": "männlich",
+  "Sex:": "Geschlecht:",
+  "Female": "Weiblich",
+  "Male": "Männlich",
+  "Gender:": "Geschlecht:"
 }

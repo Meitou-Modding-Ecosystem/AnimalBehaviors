@@ -1,5 +1,15 @@
 {
   "Hitched": "已拴住",
   "Hitch here": "拴在这里",
-  "This post is full ({1} animals)": "这根拴桩已满（{1} 只动物）"
+  "This post is full ({1} animals)": "这根拴桩已满（{1} 只动物）",
+  "Pen radius": "围栏半径",
+  "How far hitched animals may roam from their post, in game units (100 = four large farms).": "拴住的动物能离开拴桩多远，以游戏单位计（100 = 四块大农田）。",
+  "Grazing": "放牧",
+  "Idle hitched animals wander about inside their pen.": "闲着的拴养动物会在围栏内闲逛。",
+  "female": "雌性",
+  "male": "雄性",
+  "Sex:": "性别：",
+  "Female": "雌性",
+  "Male": "雄性",
+  "Gender:": "性别："
 }
