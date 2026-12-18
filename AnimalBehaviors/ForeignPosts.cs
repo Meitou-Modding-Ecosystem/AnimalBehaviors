@@ -33,12 +33,18 @@ public sealed class ForeignPosts(HitchRules rules, Action<string> log)
         var seen = new HashSet<uint>();
         foreach (var h in hitched)
         {
-            if (h.Post.Owner == world.Player.Faction || Stays(world, h, newDay, seen)) left.Add(h);
+            if (Own(h) || Stays(world, h, newDay, seen)) left.Add(h);
         }
 
         foreach (uint key in Seen.Keys.Where(k => !seen.Contains(k)).ToList()) Seen.Remove(key);
         return left;
     }
+
+    /// <summary>
+    /// Whether an animal stands at its own faction's post. Hitched animals are played ones (<c>IsPlayer</c>), so in a clans game each clan's
+    /// animals are at home at that clan's posts, not only the host's at the host's.
+    /// </summary>
+    internal static bool Own(Hitched h) => h.Post.Owner >= 0 && h.Post.Owner == h.Cold.Faction;
 
     /// <summary>
     /// Whether an animal at another faction's post may stay: asked when it is new there or a new day began, else it stays.

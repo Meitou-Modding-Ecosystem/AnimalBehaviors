@@ -11,7 +11,8 @@ It adds no buildings or records: Husbandry's Hitching Post (and any other mod's 
   posts are separate structures; an animal is hitched to the one it was sent to. A post that is gone or unfinished lets its animals go.
 - **Other factions' posts**: the job is offered on any faction's finished post (the engine's `ModJobOffer.Owners = Any`, set by name: an
   engine without it, every release so far, offers the player's posts only and the log says so). With no dependent's
-  rule such a post is free. A dependent's hitch rule is asked when an animal is hitched to another faction's post and at each new game day it
+  rule such a post is free. "Another faction" is any but the animal's own, so in a clans game each clan's animals are at home at that clan's
+  posts (`ForeignPosts.Own`). A dependent's hitch rule is asked when an animal is hitched to another faction's post and at each new game day it
   stays; it may charge, change relations or report a crime itself, or refuse, which unhitches the animal with the rule's text floating over it.
 - **Pen**: a hitched animal standing idle more than **Pen radius** (setting, default 100 game units, about 10 m) from its post walks back to
   within half the radius; one inside strolls to another spot now and then (setting **Grazing**). Anything else it is doing comes first, so it

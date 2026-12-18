@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.2.7",
+    "lines": [
+      "In a clans game, each clan's animals are at home at that clan's own hitching posts, so no other mod's fees or refusals for visiting animals apply to them there."
+    ]
+  },
+  {
     "version": "0.2.6",
     "lines": [
       "Animal Behaviors now speaks every language Kenshi offers: its settings and the animal's sex in the stats panel and trade window are translated too."
