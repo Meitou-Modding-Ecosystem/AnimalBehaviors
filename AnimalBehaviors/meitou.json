@@ -1,6 +1,6 @@
 {
   "id": "animal.behaviors",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "apiVersion": 3,
   "gameVersion": ">=0.23.0",
   "assemblies": [

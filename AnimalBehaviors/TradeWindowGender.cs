@@ -22,6 +22,11 @@ static class TradeWindowGender
     public static Sexes? Sexes { get; set; }
 
     /// <summary>
+    /// The label of the line rewritten, as the engine writes it before translating it.
+    /// </summary>
+    const string GenderLabel = "Gender:";
+
+    /// <summary>
     /// The engine's character trading class.
     /// </summary>
     static readonly Type? TradingType = AccessTools.TypeByName("Meitou.Simulation.Dialogue.CharacterTrading");
@@ -56,8 +61,16 @@ static class TradeWindowGender
         if (Sexes is not { } sexes || WindowField?.GetValue(__instance) is not { } window) return;
         if (Traverse.Create(window).Property("Kind").GetValue<CharacterTradeKind>() != CharacterTradeKind.AnimalBuying) return;
 
-        var rows = Traverse.Create(window).Property("Rows").GetValue<IReadOnlyList<CharacterTradeRow>>();
-        string label = ModText.Get("Gender:");
+        Rewrite(world, sexes, Traverse.Create(window).Property("Rows").GetValue<IReadOnlyList<CharacterTradeRow>>());
+    }
+
+    /// <summary>
+    /// Rewrites the gender line of each row's first panel with the mod's sex of its animal. The line is found by its label as the engine writes it,
+    /// in the game's own translation (<c>Loc.Tr</c>), which need not match the mod's catalogue.
+    /// </summary>
+    internal static void Rewrite(World world, Sexes sexes, IReadOnlyList<CharacterTradeRow> rows)
+    {
+        string label = Loc.Tr(GenderLabel);
         foreach (var row in rows)
         {
             if (row.Panel1 is not ValueTuple<string, string>[] panel || !world.Characters.TryResolveNext(row.Character, out int slot)) continue;

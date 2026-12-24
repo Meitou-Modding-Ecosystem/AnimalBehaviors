@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.2.8",
+    "lines": [
+      "The animal trade window shows a female as Female in every language, not only in English."
+    ]
+  },
+  {
     "version": "0.2.7",
     "lines": [
       "In a clans game, each clan's animals are at home at that clan's own hitching posts, so no other mod's fees or refusals for visiting animals apply to them there."
