@@ -35,7 +35,8 @@ The game gives animals no sex (no ANIMAL_CHARACTER has `female chance`; Meitou d
 and eggs"). The framework decides it half and half from the character's portrait serial, saved with the character, with the random purpose
 Husbandry used before the framework existed, so every animal keeps its sex. A mod that makes an animal with a set sex writes it to
 `Sexes.Assigned` (kept by serial in the sidecar). The character panel shows it on every animal's Age line ("Adult (female)", and a "Sex:" row
-in its tooltip; a Harmony postfix on the engine's `HudTips.Lines`), and the animal buying window's "Gender:" line shows it too.
+in its tooltip; a Harmony postfix on the engine's `HudTips.Lines`), and the animal buying window's "Gender:" line shows it too (found by the
+label as the engine writes it, in the game's translation).
 
 ## Supported animals
 
