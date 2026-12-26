@@ -1,5 +1,11 @@
 [
   {
+    "version": "0.2.9",
+    "lines": [
+      "Animal Behaviors now speaks Ukrainian, the language Meitou adds to Kenshi's nine."
+    ]
+  },
+  {
     "version": "0.2.8",
     "lines": [
       "The animal trade window shows a female as Female in every language, not only in English."
