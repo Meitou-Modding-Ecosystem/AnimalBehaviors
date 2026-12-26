@@ -1,0 +1,14 @@
+{
+  "Hitched": "Прив'язано",
+  "Hitch here": "Прив'язати тут",
+  "This post is full ({1} animals)": "Цей стовп заповнений (тварин: {1})",
+  "Pen radius": "Радіус загону",
+  "How far hitched animals may roam from their post, in game units (100 = four large farms).": "Як далеко прив'язані тварини можуть відходити від свого стовпа, в ігрових одиницях (100 = чотири великі ферми).",
+  "Grazing": "Випас",
+  "Idle hitched animals wander about inside their pen.": "Прив'язані тварини без діла блукають у своєму загоні.",
+  "female": "самиця",
+  "male": "самець",
+  "Sex:": "Стать:",
+  "Female": "Самиця",
+  "Male": "Самець"
+}
