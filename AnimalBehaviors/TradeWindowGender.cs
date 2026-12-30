@@ -1,4 +1,5 @@
 using GutenStructure.Localisation;
+using System.Collections;
 using System.Reflection;
 using HarmonyLib;
 using Meitou.Localisation;
@@ -32,9 +33,14 @@ static class TradeWindowGender
     static readonly Type? TradingType = AccessTools.TypeByName("Meitou.Simulation.Dialogue.CharacterTrading");
 
     /// <summary>
-    /// Its open window (a private record holding the kind and rows).
+    /// The open windows by player seat (Meitou 0.28.0 on: each private record holds the kind and rows); null in an older game.
     /// </summary>
-    static readonly FieldInfo? WindowField = TradingType is null ? null : AccessTools.Field(TradingType, "_characterTrade");
+    static readonly FieldInfo? WindowsField = TradingType is null ? null : AccessTools.Field(TradingType, "_characterTrades");
+
+    /// <summary>
+    /// The one open window of a game before Meitou 0.28.0; null in a newer game.
+    /// </summary>
+    static readonly FieldInfo? WindowField = TradingType is null || WindowsField is not null ? null : AccessTools.Field(TradingType, "_characterTrade");
 
     /// <summary>
     /// The method patched; null in a game without it.
@@ -42,26 +48,53 @@ static class TradeWindowGender
     static readonly MethodInfo? Opening = TradingType is null ? null : AccessTools.Method(TradingType, "OpenCharacterTrade");
 
     /// <summary>
-    /// Whether to patch: only a game that has the method (a missing one leaves the line as the game shows it).
+    /// Whether the running game has the window opening and a place to read the window it opened: without both the line stays as the game shows it.
     /// </summary>
-    static bool Prepare() => Opening is not null && WindowField is not null;
+    internal static bool Hooked => Opening is not null && (WindowsField is not null || WindowField is not null);
+
+    /// <summary>
+    /// Whether to patch (<see cref="Hooked"/>).
+    /// </summary>
+    static bool Prepare() => Hooked;
 
     /// <summary>
     /// The method patched.
     /// </summary>
     static MethodBase TargetMethod() => Opening!;
 
-#pragma warning disable IDE1006 // Harmony passes the patched object only to a parameter named __instance.
+#pragma warning disable IDE1006 // Harmony passes the patched object and the arguments only to parameters named __instance and __args.
     /// <summary>
-    /// Rewrites the gender line of each animal row of a window just opened for buying animals.
+    /// Rewrites the gender line of each animal row of a window just opened for buying animals. The arguments are the world and, from Meitou
+    /// 0.28.0, the seat the window opened for.
     /// </summary>
-    static void Postfix(object __instance, World world)
+    static void Postfix(object __instance, object[] __args)
 #pragma warning restore IDE1006
     {
-        if (Sexes is not { } sexes || WindowField?.GetValue(__instance) is not { } window) return;
+        if (Sexes is not { } sexes || __args is not [World world, ..]) return;
+
+        Apply(__instance, world, __args is [_, int seat, ..] ? seat : 0, sexes);
+    }
+
+    /// <summary>
+    /// Rewrites the gender lines of the window that <paramref name="trading"/> (the engine's <c>CharacterTrading</c>) holds open for
+    /// <paramref name="seat"/>, when it is a window for buying animals.
+    /// </summary>
+    internal static void Apply(object trading, World world, int seat, Sexes sexes)
+    {
+        if (Window(trading, seat) is not { } window) return;
         if (Traverse.Create(window).Property("Kind").GetValue<CharacterTradeKind>() != CharacterTradeKind.AnimalBuying) return;
 
         Rewrite(world, sexes, Traverse.Create(window).Property("Rows").GetValue<IReadOnlyList<CharacterTradeRow>>());
+    }
+
+    /// <summary>
+    /// The window <paramref name="trading"/> holds open for <paramref name="seat"/>; in a game before Meitou 0.28.0, its one window.
+    /// </summary>
+    static object? Window(object trading, int seat)
+    {
+        if (WindowsField?.GetValue(trading) is IDictionary windows) return windows.Contains(seat) ? windows[seat] : null;
+
+        return WindowField?.GetValue(trading);
     }
 
     /// <summary>
