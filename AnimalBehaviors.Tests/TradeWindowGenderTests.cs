@@ -1,4 +1,7 @@
+using System.Collections;
 using System.Numerics;
+using System.Reflection;
+using System.Runtime.CompilerServices;
 using Meitou.Data.Gameplay.Bodies;
 using GutenStructure.Localisation;
 using Meitou.Localisation;
@@ -48,6 +51,62 @@ public sealed class TradeWindowGenderTests
             Loc.Use(GameLanguage.English);
             Directory.Delete(folder, true);
         }
+    }
+
+    /// <summary>
+    /// The engine the mod builds against has the window opening and the place the patch reads the opened window from, so the patch is applied.
+    /// Catches an engine that renames them: the patch then turns itself off and every animal reads Male, which the other tests (calling the rewrite
+    /// directly) do not see. Meitou 0.28.0 did this, moving the one window to a window per seat.
+    /// </summary>
+    [Fact]
+    public void The_patch_finds_the_engines_trade_window()
+    {
+        Assert.True(TradeWindowGender.Hooked);
+    }
+
+    /// <summary>
+    /// A window for buying animals opened for one seat has its set female's line rewritten to Female; the window another seat has open is left
+    /// alone, and so is a window that is not for buying animals. Catches the window read from the wrong place, or a seat's window mixed up with
+    /// another's.
+    /// </summary>
+    [Fact]
+    public void The_window_opened_for_a_seat_reads_its_females()
+    {
+        using var world = new World(new WorldSettings { Seed = 3, Threads = 1, PublishSnapshots = false }, new OpenGroundWalkability((_, _) => 0));
+        var sexes = new Sexes();
+        sexes.Assigned[41] = true;
+        var id = Animal(world, 41);
+        string label = Loc.Tr("Gender:");
+        (string, string)[] opened = [(label, Loc.Tr("Male"))], other = [(label, Loc.Tr("Male"))], slaves = [(label, Loc.Tr("Male"))];
+        var trading = Trading(id,
+            (2, CharacterTradeKind.AnimalBuying, opened), (1, CharacterTradeKind.AnimalBuying, other), (3, CharacterTradeKind.SlaveBuying, slaves));
+
+        TradeWindowGender.Apply(trading, world, 2, sexes);
+        TradeWindowGender.Apply(trading, world, 3, sexes);
+
+        Assert.Equal((label, ModText.Get("Female")), opened[0]);
+        Assert.Equal((label, Loc.Tr("Male")), other[0]);
+        Assert.Equal((label, Loc.Tr("Male")), slaves[0]);
+    }
+
+    /// <summary>
+    /// The engine's character trading with a window open for each seat given: its kind and the first panel of its one row, for
+    /// <paramref name="animal"/> (built without its systems: only the open windows are read).
+    /// </summary>
+    static object Trading(CharacterId animal, params (int Seat, CharacterTradeKind Kind, (string, string)[] Panel)[] windows)
+    {
+        var type = typeof(CharacterTradeRow).Assembly.GetType("Meitou.Simulation.Dialogue.CharacterTrading", throwOnError: true)!;
+        var record = type.GetNestedType("CharacterTrade", BindingFlags.NonPublic)!;
+        var trading = RuntimeHelpers.GetUninitializedObject(type);
+        var open = (IDictionary)Activator.CreateInstance(typeof(SortedDictionary<,>).MakeGenericType(typeof(int), record))!;
+        foreach (var (seat, kind, panel) in windows)
+        {
+            IReadOnlyList<CharacterTradeRow> rows = [new CharacterTradeRow(animal, "Garru", 100, panel, [])];
+            open[seat] = Activator.CreateInstance(record, 1L, kind, CharacterId.None, CharacterId.None, rows)!;
+        }
+
+        type.GetField("_characterTrades", BindingFlags.NonPublic | BindingFlags.Instance)!.SetValue(trading, open);
+        return trading;
     }
 
     /// <summary>
